@@ -1,0 +1,33 @@
+{% extends 'bibliotheque/base.html' %}
+{% block title %}Liste des emprunts{% endblock %}
+{% block content %}
+<h2>Liste des emprunts</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Livre</th>
+            <th>Emprunteur</th>
+            <th>Date emprunt</th>
+            <th>Date retour</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for emprunt in emprunts %}
+        <tr>
+            <td>{{ emprunt.livre.titre }}</td>
+            <td>{{ emprunt.emprunteur }}</td>
+            <td>{{ emprunt.date_emprunt }}</td>
+            <td>{{ emprunt.date_retour|default:"Non rendu" }}</td>
+            <td>
+                <a href="{% url 'modifier_emprunt' emprunt.id %}" class="btn btn-warning btn-sm">Modifier</a>
+                <a href="{% url 'supprimer_emprunt' emprunt.id %}" class="btn btn-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Aucun emprunt trouvé.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'ajouter_emprunt' %}" class="btn btn-success">Ajouter un emprunt</a>
+{% endblock %}

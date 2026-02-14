@@ -1,0 +1,13 @@
+{% extends 'bibliotheque/base.html' %}
+{% block title %}Ajouter un livre{% endblock %}
+{% block content %}
+<h2>Ajouter un livre</h2>
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">
+        <span class="material-symbols-outlined">add</span> Enregistrer
+    </button>
+</form>
+<a href="{% url 'liste_livres' %}" class="btn btn-secondary">Retour à la liste</a>
+{% endblock %}
